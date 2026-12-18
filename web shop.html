@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyễn Hoàng Gia Nghĩa — Portfolio Cá Nhân</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Các khối ánh sáng trang trí nền */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      opacity: 0.6;
+    }
+    .blob-1 {
+      width: 300px;
+      height: 300px;
+      background: #ec4899;
+      top: 10%;
+      left: 15%;
+    }
+    .blob-2 {
+      width: 350px;
+      height: 350px;
+      background: #3b82f6;
+      bottom: 10%;
+      right: 15%;
+    }
+
+    /* Khung kính mờ chính */
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 750px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ec4899, #8b5cf6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 36px;
+      font-weight: bold;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+    }
+
+    .title h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+      background: linear-gradient(to right, #fff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title p {
+      color: #94a3b8;
+      font-size: 16px;
+    }
+
+    .bio {
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .tag:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .project-item {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .project-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .project-item h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .project-item p {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .actions-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+      flex: 1;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #ec4899, #8b5cf6);
+      color: white;
+      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Ô cửa hàng bán hàng nằm ngay dưới Facebook & Zalo */
+    .shop-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.18));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #ecfdf5;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.18);
+    }
+
+    .shop-banner:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(6, 182, 212, 0.3));
+      border-color: #34d399;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+    }
+
+    .shop-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .shop-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .shop-text h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .shop-text p {
+      font-size: 13px;
+      color: #a7f3d0;
+    }
+
+    .shop-arrow {
+      font-size: 18px;
+      font-weight: bold;
+      color: #6ee7b7;
+      transition: transform 0.3s ease;
+    }
+
+    .shop-banner:hover .shop-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Giao diện điện thoại */
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .actions {
+        flex-direction: column;
+      }
+      .btn {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <main class="card">
+    <div class="header">
+      <div class="avatar">ME</div>
+      <div class="title">
+        <h1>Nguyễn Hoàng Gia Nghĩa</h1>
+        <p>Lập trình viên & Người yêu công nghệ</p>
+      </div>
+    </div>
+
+    <p class="bio">
+      Xin chào! Mình đam mê xây dựng những giao diện web mượt mà, hiện đại và giải quyết các bài toán bằng thuật toán. Luôn thích khám phá những công nghệ mới mỗi ngày.
+    </p>
+
+    <div class="section-title">Kỹ năng</div>
+    <div class="skills">
+      <span class="tag">HTML</span>
+      <span class="tag">C++</span>
+      <span class="tag">Python</span>
+      <span class="tag">Json</span>
+      <span class="tag">Thuật toán cơ bản</span>
+    </div>
+
+    <div class="section-title">Dự án nổi bật</div>
+    <div class="projects">
+      <div class="project-item">
+        <h3>🌐 Website bán hàng</h3>
+        <p>Trang chủ và shop.</p>
+      </div>
+      <div class="project-item">
+        <h3>🐍 Có Thể Sử Dụng Ngôn Ngữ Lập Trình Python</h3>
+        <p>Chương trình xử lý các bài toán số học và tối ưu hóa thuật toán cơ bản không dùng thư viện ngoài.</p>
+      </div>
+    </div>
+
+    <div class="actions-wrapper">
+      <div class="actions">
+        <a href="https://www.facebook.com/share/1HQvAxK8Yv/" target="_blank" class="btn btn-primary">👉 Support Facebook👈</a>
+        <a href="https://zalo.me/0326006680" target="_blank" class="btn btn-secondary">🔥 Support Zalo (hot)🔥</a>
+      </div>
+
+      <a href="shop.html" target="_blank" class="shop-banner">
+        <div class="shop-info">
+          <div class="shop-icon">🛍️</div>
+          <div class="shop-text">
+            <h4>💥My shop💥</h4>
+            <p>Xem sản phẩm, thêm vào giỏ hàng và đặt mua trực tiếp</p>
+          </div>
+        </div>
+        <span class="shop-arrow">→</span>
+      </a>
+    </div>
+
+  </main>
+
+</body>
+</html>

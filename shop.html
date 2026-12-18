@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cửa Hàng — Nguyễn Hoàng Gia Nghĩa</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: 0;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .blob-1 {
+      width: 340px;
+      height: 340px;
+      background: #ec4899;
+      top: 5%;
+      left: 8%;
+    }
+    .blob-2 {
+      width: 380px;
+      height: 380px;
+      background: #3b82f6;
+      bottom: 5%;
+      right: 8%;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(to right, #fff, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .cart-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: linear-gradient(to right, #ec4899, #8b5cf6);
+      color: #fff;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+      transition: transform 0.2s ease;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cart-badge {
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 20px 70px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #fff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: linear-gradient(to right, #ec4899, #8b5cf6);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .product-thumb {
+      height: 140px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      margin-bottom: 16px;
+    }
+
+    .product-cat {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f472b6;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .product-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .add-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(to right, #ec4899, #8b5cf6);
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Giỏ hàng */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 90;
+      display: none;
+    }
+    .drawer-overlay.open { display: block; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 390px;
+      height: 100vh;
+      background: #131836;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 100;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 16px;
+    }
+
+    .header-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clear-btn {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .del-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .drawer-footer {
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(to right, #10b981, #06b6d4);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background: #10b981;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 200;
+      transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <header>
+    <div class="brand">🛍️ Shop Gia Nghĩa</div>
+    <div class="nav-actions">
+      <a href="web shop.html" class="back-btn">← Quay lại Portfolio</a>
+      <button type="button" class="cart-btn" id="open-cart-btn">
+        🛒 Giỏ hàng <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Cửa Hàng Trực Tuyến</h1>
+      <p>Chọn sản phẩm bạn cần, thêm vào giỏ hàng và nhấn chốt đơn qua Zalo (0326006680).</p>
+    </section>
+
+    <div class="filters" id="filter-bar">
+      <button type="button" class="filter-btn active" data-cat="all">Tất cả</button>
+      <button type="button" class="filter-btn" data-cat="audio">Âm thanh</button>
+      <button type="button" class="filter-btn" data-cat="gear">Bàn phím & Chuột</button>
+      <button type="button" class="filter-btn" data-cat="accessory">Phụ kiện</button>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <div class="drawer-overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>🛒 Giỏ hàng</h3>
+      <div class="header-btns">
+        <button type="button" class="clear-btn" id="clear-cart-btn">Xóa hết</button>
+        <button type="button" class="close-btn" id="close-cart-btn">✕</button>
+      </div>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Tổng cộng:</span>
+        <span id="cart-total">0₫</span>
+      </div>
+      <button type="button" class="checkout-btn" id="checkout-btn">💬 Chốt đơn qua Zalo</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Đã thêm vào giỏ hàng!</div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Tai Nghe Chụp Tai Không Dây", cat: "audio", catName: "Âm thanh", price: 1250000, icon: "🎧", desc: "Chống ồn chủ động, pin 40 giờ, âm bass sống động." },
+      { id: 2, name: "Bàn Phím Cơ LED RGB 75%", cat: "gear", catName: "Bàn phím & Chuột", price: 1590000, icon: "⌨️", desc: "Switch gõ êm ái, kết nối 3 chế độ Bluetooth / 2.4G / Dây." },
+      { id: 3, name: "Chuột Không Dây Siêu Nhẹ", cat: "gear", catName: "Bàn phím & Chuột", price: 890000, icon: "🖱️", desc: "Trọng lượng 58g, cảm biến chính xác cao." },
+      { id: 4, name: "Loa Bluetooth Mini", cat: "audio", catName: "Âm thanh", price: 650000, icon: "🔊", desc: "Kháng nước IPX7, âm thanh 360 độ nhỏ gọn." },
+      { id: 5, name: "Đế Tản Nhiệt Laptop Nhôm", cat: "accessory", catName: "Phụ kiện", price: 420000, icon: "💻", desc: "Hợp kim nhôm chắc chắn, điều chỉnh 6 mức độ cao." },
+      { id: 6, name: "Sạc Dự Phòng Nhanh 20.000mAh", cat: "accessory", catName: "Phụ kiện", price: 740000, icon: "🔋", desc: "Sạc nhanh PD 35W hai chiều, màn hình LED." }
+    ];
+
+    const STORAGE_KEY = "shop_gia_nghia_cart";
+    let cart = [];
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) cart = JSON.parse(saved);
+    } catch (e) {
+      cart = [];
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function formatPrice(num) {
+      return Number(num).toLocaleString("vi-VN") + "₫";
+    }
+
+    function renderProducts(filter) {
+      const grid = document.getElementById("product-grid");
+      const list = filter === "all" ? products : products.filter(function(p) { return p.cat === filter; });
+      grid.innerHTML = "";
+
+      list.forEach(function(p) {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML =
+          '<div>' +
+            '<div class="product-thumb">' + p.icon + '</div>' +
+            '<div class="product-cat">' + p.catName + '</div>' +
+            '<h3 class="product-title">' + p.name + '</h3>' +
+            '<p class="product-desc">' + p.desc + '</p>' +
+          '</div>' +
+          '<div class="product-footer">' +
+            '<span class="price">' + formatPrice(p.price) + '</span>' +
+            '<button type="button" class="add-btn" data-id="' + p.id + '">+ Thêm giỏ</button>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(function(p) { return p.id === id; });
+      if (!product) return;
+
+      const existing = cart.find(function(c) { return c.id === id; });
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          icon: product.icon,
+          qty: 1
+        });
+      }
+      saveCart();
+      updateCartUI();
+      showToast('Đã thêm "' + product.name + '" vào giỏ!');
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(function(c) { return c.id === id; });
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(function(c) { return c.id !== id; });
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cart-count");
+      const itemsEl = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+
+      let totalQty = 0;
+      let totalPrice = 0;
+      cart.forEach(function(item) {
+        totalQty += item.qty;
+        totalPrice += item.price * item.qty;
+      });
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = formatPrice(totalPrice);
+      itemsEl.innerHTML = "";
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p style="color:#94a3b8; text-align:center; margin-top:40px;">Giỏ hàng đang trống.</p>';
+        return;
+      }
+
+      cart.forEach(function(item) {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML =
+          '<div style="flex:1;">' +
+            '<h5 style="font-size:14px; margin-bottom:4px;">' + item.icon + ' ' + item.name + '</h5>' +
+            '<span style="font-size:13px; color:#38bdf8; font-weight:600;">' + formatPrice(item.price * item.qty) + '</span>' +
+          '</div>' +
+          '<div class="qty-controls">' +
+            '<button type="button" class="qty-btn" data-action="dec" data-id="' + item.id + '">-</button>' +
+            '<span style="min-width:18px; text-align:center;">' + item.qty + '</span>' +
+            '<button type="button" class="qty-btn" data-action="inc" data-id="' + item.id + '">+</button>' +
+            '<button type="button" class="del-btn" data-action="del" data-id="' + item.id + '" title="Xóa">✕</button>' +
+          '</div>';
+        itemsEl.appendChild(row);
+      });
+    }
+
+    function openCart() {
+      document.getElementById("cart-drawer").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cart-drawer").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    function buildOrderSummary() {
+      let total = 0;
+      const lines = ["ĐƠN HÀNG TỪ SHOP GIA NGHĨA:"];
+      cart.forEach(function(item, i) {
+        const sub = item.price * item.qty;
+        total += sub;
+        lines.push((i + 1) + ". " + item.name + " x" + item.qty + " = " + formatPrice(sub));
+      });
+      lines.push("Tổng cộng: " + formatPrice(total));
+      return lines.join(String.fromCharCode(10));
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(textarea);
+    }
+
+    function copyOrder() {
+      if (cart.length === 0) {
+        showToast("Giỏ hàng đang trống!");
+        return false;
+      }
+      const text = buildOrderSummary();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(function() {
+          fallbackCopyText(text);
+        });
+      } else {
+        fallbackCopyText(text);
+      }
+      return true;
+    }
+
+    document.getElementById("product-grid").addEventListener("click", function(e) {
+      const btn = e.target.closest(".add-btn");
+      if (btn) {
+        addToCart(Number(btn.getAttribute("data-id")));
+      }
+    });
+
+    document.getElementById("cart-items").addEventListener("click", function(e) {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const id = Number(btn.getAttribute("data-id"));
+      const action = btn.getAttribute("data-action");
+      if (action === "dec") changeQty(id, -1);
+      if (action === "inc") changeQty(id, 1);
+      if (action === "del") removeItem(id);
+    });
+
+    document.getElementById("filter-bar").addEventListener("click", function(e) {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(function(b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      renderProducts(btn.getAttribute("data-cat"));
+    });
+
+    document.getElementById("open-cart-btn").addEventListener("click", openCart);
+    document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+    document.getElementById("overlay").addEventListener("click", closeCart);
+
+    document.getElementById("clear-cart-btn").addEventListener("click", function() {
+      cart = [];
+      saveCart();
+      updateCartUI();
+      showToast("Đã xóa toàn bộ giỏ hàng!");
+    });
+
+    document.getElementById("checkout-btn").addEventListener("click", function() {
+      if (!copyOrder()) return;
+
+      showToast("Đã copy đơn hàng! Chỉ cần DÁN vào ô chat Zalo...");
+      setTimeout(function() {
+        window.open("https://zalo.me/0326006680", "_blank");
+      }, 700);
+    });
+
+    renderProducts("all");
+    updateCartUI();
+  </script>
+</body>
+</html>
